@@ -2,5 +2,5 @@
 Earth loading screen, written in pygame-ce.
 Install requirements:
 ``python3 -m pip install -r ./requirements.txt``
-
-A better README will get written at some point
+A better README will get written at some point.
+**Please do NOT use AI to contribute to this project. Any AI-generated contributions will be rejected.**
