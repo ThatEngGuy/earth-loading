@@ -22,25 +22,28 @@ pygame.display.set_caption("Earth loading screen")
 def download_image():
     global imagefile, imagecaption
     while True:
-        headers = {"User-Agent":"earth-loading-bot/0.1 (https://github.com/ThatEngGuy/earth-loading; kevinhensley1944@gmail.com) requests/2.34.2"}
-        image_json_request = requests.get("https://commons.wikimedia.org/w/api.php?action=query&list=random&rnnamespace=6&rnlimit=1&format=json", headers=headers)
-        image_json = image_json_request.text
-        print(image_json)
-        time.sleep(2)
-        title = json.loads(image_json)['query']['random'][0]['title']
-        pyWikiCommons.download_commons_image(title, "./")
-        time.sleep(2)
-        image_caption_request = requests.get(f"https://commons.wikimedia.org/w/api.php?action=query&titles={title}&prop=imageinfo&iiprop=extmetadata&format=json", headers=headers)
-        image_caption_json = image_caption_request.text
-        captiontemp = json.loads(image_caption_json)
-        print(f"captiontemp {captiontemp}")
-        tempholder = list(captiontemp['query'].values())[0]
-        print(f"tempholder {tempholder}")
-        caption = list(list(tempholder.values())[0].values())[4][0]['extmetadata']['ImageDescription']['value']
-        time.sleep(1)
-        imagecaption = caption
-        imagefile = title
-        print(f"caption '{imagecaption}'")
+        try:
+            headers = {"User-Agent":"earth-loading-bot/0.1.1 (https://github.com/ThatEngGuy/earth-loading; kevinhensley1944@gmail.com) requests/2.34.2"}
+            image_json_request = requests.get("https://commons.wikimedia.org/w/api.php?action=query&list=random&rnnamespace=6&rnlimit=1&format=json", headers=headers)
+            image_json = image_json_request.text
+            print(image_json)
+            time.sleep(2)
+            title = json.loads(image_json)['query']['random'][0]['title']
+            pyWikiCommons.download_commons_image(title, "./")
+            time.sleep(2)
+            image_caption_request = requests.get(f"https://commons.wikimedia.org/w/api.php?action=query&titles={title}&prop=imageinfo&iiprop=extmetadata&format=json", headers=headers)
+            image_caption_json = image_caption_request.text
+            captiontemp = json.loads(image_caption_json)
+            print(f"captiontemp {captiontemp}")
+            tempholder = list(captiontemp['query'].values())[0]
+            print(f"tempholder {tempholder}")
+            caption = list(list(tempholder.values())[0].values())[4][0]['extmetadata']['ImageDescription']['value']
+            time.sleep(1)
+            imagecaption = caption
+            imagefile = title
+            print(f"caption '{imagecaption}'")
+        except Exception:
+            traceback.print_exc()
         
 
 def elipses_manager():
@@ -56,13 +59,13 @@ download_handler.start()
 
 running = True
 while running:
-    window.fill(white)
-    elipses_manager()
-    loading = font.render(f'Please wait, loading{elipses}', False, black)
-    loadingrect = loading.get_rect()
-    loadingrect.topleft = (15, height - 50)
-    window.blit(loading, loadingrect)
     try:
+        window.fill(white)
+        elipses_manager()
+        loading = font.render(f'Please wait, loading{elipses}', False, black)
+        loadingrect = loading.get_rect()
+        loadingrect.topleft = (15, height - 50)
+        window.blit(loading, loadingrect)
         image = pygame.image.load(imagefile).convert_alpha()
         res = image.get_size()
         res = (res[0] / 8, res[1] / 8)
@@ -73,8 +76,8 @@ while running:
         captionrect = caption.get_rect(center = (image_rect.midbottom[0], image_rect.midbottom[1] + 15))
         window.blit(image, image_rect)
         window.blit(caption, captionrect)
+        pygame.display.update()
     except Exception:
         traceback.print_exc()
-    pygame.display.update()
 
 
