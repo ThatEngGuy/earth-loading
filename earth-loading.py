@@ -28,7 +28,7 @@ def download_image():
     global imagefile, imagecaption, instanceid
     while True:
         try:
-            headers = {"User-Agent":f"earth-loading-bot/0.1.2 [instance ID {instanceid}] (https://github.com/ThatEngGuy/earth-loading; kevinhensley1944@gmail.com) requests/2.34.2"}
+            headers = {"User-Agent":f"earth-loading-bot/0.1.3 [instance ID {instanceid}] (https://github.com/ThatEngGuy/earth-loading; kevinhensley1944@gmail.com) requests/2.34.2"}
             print(f"headers: {headers}")
             image_json_request = requests.get("https://commons.wikimedia.org/w/api.php?action=query&list=random&rnnamespace=6&rnlimit=1&format=json", headers=headers)
             image_json = image_json_request.text
