@@ -18,6 +18,10 @@ captionfont = pygame.font.SysFont("Arial", 12)
 pygame.display.set_caption("Earth loading screen")
 global instanceid
 instanceid = random.randint(10000000, 99999999)
+debug = False
+if not debug:
+    def print(b):
+        return
 # I don't want to spam Wikipedia but I'm not sure if there's a better way unfortunately :/
 
 def download_image():
